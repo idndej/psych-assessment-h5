@@ -1,0 +1,8 @@
+{
+  "name": "心理评估用户端",
+  "description": "智慧心理健康评估系统 UniApp H5 参与端",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "uniStatistics": { "enable": false },
+  "h5": { "router": { "mode": "hash" }, "title": "心理评估 · 用户端" }
+}

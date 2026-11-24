@@ -1,0 +1,26 @@
+{
+  "pages": [
+    { "path": "pages/login/index", "style": { "navigationBarTitleText": "心理评估" } },
+    { "path": "pages/activities/index", "style": { "navigationBarTitleText": "评估活动" } },
+    { "path": "pages/activity/index", "style": { "navigationBarTitleText": "活动详情" } },
+    { "path": "pages/survey/index", "style": { "navigationBarTitleText": "填写问卷" } },
+    { "path": "pages/submissions/index", "style": { "navigationBarTitleText": "提交记录" } },
+    { "path": "pages/report/index", "style": { "navigationBarTitleText": "个人报告" } },
+    { "path": "pages/profile/index", "style": { "navigationBarTitleText": "个人资料" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#fbfcfa",
+    "backgroundColor": "#f2f5f1"
+  },
+  "tabBar": {
+    "color": "#50615c",
+    "selectedColor": "#14634e",
+    "backgroundColor": "#fbfcfa",
+    "list": [
+      { "pagePath": "pages/activities/index", "text": "活动" },
+      { "pagePath": "pages/submissions/index", "text": "记录" },
+      { "pagePath": "pages/profile/index", "text": "我的" }
+    ]
+  }
+}
