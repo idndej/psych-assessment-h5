@@ -44,9 +44,9 @@
 
 2026-11-25 生成使用同源 `/api` 的真实接口交付包：
 
-- 包名：`psych-assessment-h5-v0.1.0-real-20261125-103423.zip`。
-- SHA256：`e84e42e3fb41c777b9bd8ef777b936a881065eb05c4f24d9f9aeca5fad098ef8`。
-- 构建信息：`gitCommit=cf6aa27`、`gitDirty=false`、`apiBaseUrl=/api`。
+- 包名：`psych-assessment-h5-v0.1.0-real-20261125-103816.zip`。
+- SHA256：`1dcc80bcb95b6876bafc90a039348882dcd36e7536a955c3dc0a7ce412959f0a`。
+- 构建信息：`gitCommit=11e82bb`、`gitDirty=false`、`apiBaseUrl=/api`；`SHA256SUMS.txt` 使用 LF、无 BOM。
 - 包内 18 个条目，包含 `BUILD-INFO.json`、`SHA256SUMS.txt`、`nginx.conf.example` 和 `DEPLOYMENT.md`；`SHA256SUMS.txt` 全部校验通过。
 - 包内 JavaScript 未匹配到后端 IP、`demo123` 或 Mock 会话标识；`index.html` 使用 `/assets/` 绝对路径。
 
