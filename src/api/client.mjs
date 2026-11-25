@@ -18,7 +18,8 @@ export function createRequest(transport, { readToken, onUnauthorized }) {
       throw new ApiError(0, 'NETWORK_ERROR')
     }
     const { status, payload } = response
-    const effectiveStatus = status >= 200 && status < 300 && typeof payload?.code === 'number' ? payload.code : status
+    const businessCode = typeof payload?.code === 'number' ? payload.code : null
+    const effectiveStatus = status >= 200 && status < 300 && businessCode != null ? businessCode : status
     if (effectiveStatus < 200 || effectiveStatus >= 300) {
       if (effectiveStatus === 401 && requiresAuth && token === readToken()) onUnauthorized()
       throw new ApiError(effectiveStatus, payload?.code ?? 'REQUEST_FAILED', payload?.details)

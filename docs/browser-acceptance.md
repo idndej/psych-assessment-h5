@@ -39,3 +39,21 @@
 2026-11-25 使用后端 API 地址执行 `npm run build:h5` 生成真实接口版，并通过本地静态服务器加载 `dist/build/h5`。使用普通测试账号完成登录，活动、记录、报告和资料页均成功读取后端数据；CDP 模拟 390 × 844 视口后，四个页面的 `scrollWidth` 均等于 390，没有横向溢出。报告页证据见[构建产物报告](browser-evidence/10-built-report.jpg)。`dist/` 已被 `.gitignore` 排除，构建产物不进入仓库。
 
 未执行：活动时间边界和报告状态变化的完整时序。提交验收仅写入「演示活动 · 心理健康自评」一次，使用合成的测试账号与测试答案；资料修改已恢复。
+
+## 交付包同源代理验收
+
+2026-11-25 生成使用同源 `/api` 的真实接口交付包：
+
+- 包名：`psych-assessment-h5-v0.1.0-real-20261125-103044.zip`。
+- SHA256：`21d1b55618575385ebc920ff44cbc9e83c48a51303b00c1061906c0da2515ba3`。
+- 包内 18 个条目，包含 `BUILD-INFO.json`、`SHA256SUMS.txt`、`nginx.conf.example` 和 `DEPLOYMENT.md`；`SHA256SUMS.txt` 全部校验通过。
+- 包内 JavaScript 未匹配到后端 IP、`demo123` 或 Mock 会话标识；`index.html` 使用 `/assets/` 绝对路径。
+
+将 zip 解压到临时目录后，用 `npm run preview:h5 -- --root <目录> --port 4174` 启动与 Nginx 相同的 `/api` 同源代理拓扑：
+
+| 检查 | 结果 |
+| --- | --- |
+| 交付包首页 | HTTP `200`，标题和带哈希的入口资源正确 |
+| 未登录调用 `/api/app/activities` | HTTP `401` 和 JSON 错误体，说明静态目录与接口代理均生效 |
+
+随后在 `http://localhost:4173` 以 390 × 844 视口加载同源 `/api` 构建，使用普通测试账号完成登录，检查活动、记录、已完成报告和资料页；四个页面的 `scrollWidth` 均为 390，未捕获控制台警告或错误。公网部署仍未执行，等待目标服务器、域名或静态托管账号。

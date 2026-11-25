@@ -9,6 +9,9 @@
     "dev:h5:api": "uni --mode development",
     "build:h5": "uni build",
     "build:h5:demo": "uni build --mode demo",
+    "preview:h5": "node scripts/preview-h5.mjs",
+    "pack:h5": "pwsh -NoProfile -File scripts/package-h5.ps1",
+    "pack:h5:demo": "pwsh -NoProfile -File scripts/package-h5.ps1 -Demo",
     "test": "node --test"
   },
   "dependencies": {
