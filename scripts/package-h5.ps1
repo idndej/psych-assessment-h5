@@ -105,7 +105,8 @@ try {
     $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     "$hash  $relative"
   }
-  Set-Content -LiteralPath (Join-Path $staging 'SHA256SUMS.txt') -Value $checksumLines -Encoding utf8
+  $checksumText = (($checksumLines -join "`n") + "`n")
+  Set-Content -LiteralPath (Join-Path $staging 'SHA256SUMS.txt') -Value $checksumText -Encoding utf8 -NoNewline
 
   $zipName = "$($packageJson.name)-v$version-$mode-$timestamp.zip"
   $zipPath = Join-Path $outputRoot $zipName
@@ -113,7 +114,7 @@ try {
   Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $zipPath -CompressionLevel Optimal
 
   $zipHash = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
-  Set-Content -LiteralPath "$zipPath.sha256" -Value "$zipHash  $zipName" -Encoding utf8
+  Set-Content -LiteralPath "$zipPath.sha256" -Value "$zipHash  $zipName`n" -Encoding utf8 -NoNewline
 
   $sizeKiB = [Math]::Round((Get-Item -LiteralPath $zipPath).Length / 1KB, 1)
   Write-Host ''
