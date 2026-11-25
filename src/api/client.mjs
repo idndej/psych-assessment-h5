@@ -8,8 +8,8 @@ export class ApiError extends Error {
   }
 }
 
-export function createApi(transport, { readToken, onUnauthorized }) {
-  async function request(method, path, body, requiresAuth = true) {
+export function createRequest(transport, { readToken, onUnauthorized }) {
+  return async function request(method, path, body, requiresAuth = true) {
     const token = requiresAuth ? readToken() : ''
     let response
     try {
@@ -18,16 +18,20 @@ export function createApi(transport, { readToken, onUnauthorized }) {
       throw new ApiError(0, 'NETWORK_ERROR')
     }
     const { status, payload } = response
-    if (status < 200 || status >= 300) {
-      if (status === 401 && requiresAuth && token === readToken()) onUnauthorized()
-      throw new ApiError(status, payload?.code ?? 'REQUEST_FAILED', payload?.details)
+    const effectiveStatus = status >= 200 && status < 300 && typeof payload?.code === 'number' ? payload.code : status
+    if (effectiveStatus < 200 || effectiveStatus >= 300) {
+      if (effectiveStatus === 401 && requiresAuth && token === readToken()) onUnauthorized()
+      throw new ApiError(effectiveStatus, payload?.code ?? 'REQUEST_FAILED', payload?.details)
     }
     if (!payload || typeof payload !== 'object' || !Object.hasOwn(payload, 'data')) {
       throw new ApiError(status, 'INVALID_RESPONSE')
     }
     return payload.data
   }
+}
 
+export function createApi(transport, session) {
+  const request = createRequest(transport, session)
   const activityPath = (activityId) => `/activities/${encodeURIComponent(activityId)}`
   return {
     login: (body) => request('POST', '/auth/login', body, false),

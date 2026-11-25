@@ -1,4 +1,5 @@
 import { ApiError, createApi } from './client.mjs'
+import { createBackendApi } from './backend.mjs'
 
 export const isDemo = import.meta.env.MODE === 'demo'
 let sessionToken = ''
@@ -41,7 +42,8 @@ export function ensureSession() {
   return false
 }
 
-export const api = createApi(transport, { readToken: () => sessionToken, onUnauthorized: leaveSession })
+const createModeApi = isDemo ? createApi : createBackendApi
+export const api = createModeApi(transport, { readToken: () => sessionToken, onUnauthorized: leaveSession })
 
 export async function signIn(credentials) {
   const session = await api.login(credentials)
