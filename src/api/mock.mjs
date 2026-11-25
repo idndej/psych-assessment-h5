@@ -7,7 +7,7 @@ export function createMockTransport({ now = Date.now } = {}) {
   const readyAt = new Map()
   const sessionToken = 'teaching-demo-session'
   const profile = { id: 'demo-student', displayName: '实训同学', groupName: '教学模拟班' }
-  const respond = (data, status = 200) => ({ status, payload: { data: structuredClone(data) } })
+  const respond = (data, status = 200) => ({ status, payload: { data: JSON.parse(JSON.stringify(data)) } })
   const fail = (status, code, details) => ({ status, payload: { code, details } })
 
   function getActivityView(activity) {

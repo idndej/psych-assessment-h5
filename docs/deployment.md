@@ -57,6 +57,7 @@ pwsh -NoProfile -File scripts/package-h5.ps1 -Demo
 - `SHA256SUMS.txt`：包内文件校验和。
 - `nginx.conf.example`：同源代理配置模板。
 - `DEPLOYMENT.md`：本说明。
+- `device-acceptance.md`：移动端 UA/视口验收矩阵、已知限制和真机复验清单。
 
 `dist/`、`release/`、`.env*`、`node_modules/` 均不进入 Git。不要把测试账号、密码或令牌写入包内文件。
 
@@ -120,4 +121,5 @@ npm run preview:h5
 - 活动列表、动态问卷、提交、重复提交 `409`、记录、报告和资料修改均可用。
 - 报告生成中、失败和成功三种显示均检查；报告轮询停止后不继续请求。
 - 390 × 844 视口下活动、问卷、记录、报告和资料页无横向溢出。
+- 移动端 UA/视口模拟结果见[移动端 UA/视口兼容验收](device-acceptance.md)；上线后仍需按该文清单在实体 iPhone、Android 和微信内置浏览器复验。
 - HTTPS 证书有效，`/api` 不产生混合内容或 CORS 错误。

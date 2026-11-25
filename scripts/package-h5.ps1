@@ -69,6 +69,10 @@ try {
   if (Test-Path -LiteralPath $deploymentDoc) {
     Copy-Item -LiteralPath $deploymentDoc -Destination (Join-Path $staging 'DEPLOYMENT.md') -Force
   }
+  $deviceDoc = Join-Path $projectRoot 'docs/device-acceptance.md'
+  if (Test-Path -LiteralPath $deviceDoc) {
+    Copy-Item -LiteralPath $deviceDoc -Destination (Join-Path $staging 'device-acceptance.md') -Force
+  }
 
   $commit = 'unknown'
   $dirty = $true

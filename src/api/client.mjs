@@ -24,7 +24,7 @@ export function createRequest(transport, { readToken, onUnauthorized }) {
       if (effectiveStatus === 401 && requiresAuth && token === readToken()) onUnauthorized()
       throw new ApiError(effectiveStatus, payload?.code ?? 'REQUEST_FAILED', payload?.details)
     }
-    if (!payload || typeof payload !== 'object' || !Object.hasOwn(payload, 'data')) {
+    if (!payload || typeof payload !== 'object' || !Object.prototype.hasOwnProperty.call(payload, 'data')) {
       throw new ApiError(status, 'INVALID_RESPONSE')
     }
     return payload.data

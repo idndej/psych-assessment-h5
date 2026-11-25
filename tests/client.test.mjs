@@ -52,8 +52,8 @@ test('business 403 does not expire the session', async () => {
   assert.equal(unauthorized(), 0)
 })
 
-test('successful responses require a data field', async () => {
-  for (const payload of [null, {}, [], 'data']) {
+test('successful responses require an own data field', async () => {
+  for (const payload of [null, {}, [], 'data', Object.create({ data: { id: 1 } })]) {
     const { request } = setup(() => ({ status: 200, payload }))
     await assert.rejects(request('GET', '/me'), { code: 'INVALID_RESPONSE' })
   }

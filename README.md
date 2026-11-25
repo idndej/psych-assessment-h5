@@ -38,7 +38,7 @@ pwsh -NoProfile -File scripts/package-h5.ps1
 pwsh -NoProfile -File scripts/package-h5.ps1 -Demo
 ```
 
-产物写入本机 `release/`，包含 `BUILD-INFO.json`、`SHA256SUMS.txt`、`nginx.conf.example` 和 `DEPLOYMENT.md`；`dist/` 与 `release/` 均不进入 Git。后端当前为 HTTP，推荐用 Nginx 在 HTTPS 站点上把 `/api/` 同源反向代理到 `http://161.35.127.13:8080`，避免混合内容；后端 CORS 若校验 `Origin`，按部署文档处理。完整步骤、缓存策略、纯静态托管限制和回滚说明见[部署文档](docs/deployment.md)。
+产物写入本机 `release/`，包含 `BUILD-INFO.json`、`SHA256SUMS.txt`、`nginx.conf.example`、`DEPLOYMENT.md` 和 `device-acceptance.md`；`dist/` 与 `release/` 均不进入 Git。后端当前为 HTTP，推荐用 Nginx 在 HTTPS 站点上把 `/api/` 同源反向代理到 `http://161.35.127.13:8080`，避免混合内容；后端 CORS 若校验 `Origin`，按部署文档处理。完整步骤、缓存策略、纯静态托管限制和回滚说明见[部署文档](docs/deployment.md)。
 
 本地可先构建，再用带同源代理的预览服务检查生产拓扑：
 
@@ -54,6 +54,6 @@ npm run preview:h5
 
 执行 `npm test` 检查 Mock 的认证、资料、活动资格、提交与报告状态，以及真实接口字段适配；这些测试不能替代真实后端验收。
 
-2026-11-25 验证：39 项自动化测试通过，Mock 与真实接口模式均构建通过。使用后端 API 地址生成的 `dist/build/h5` 已通过本地静态预览完成真实账号登录、活动、记录、报告和资料页验收；390 × 844 下各主页面均无横向溢出。真实接口只读冒烟测试成功读取本人资料、3 个活动、10 道题问卷、3 条记录和已完成报告。应用内浏览器还在专用演示活动提交 10 题答案后成功生成记录 `4` 和报告；重复提交返回 `409` 且记录数不变，资料修改成功回读后已恢复原名称和分组。补充边界补测使用第二个普通账号创建记录 `5`，首次轮询约 2 秒时报告已完成；错误密码 `400`、未认证/失效令牌 `401`、越权报告 `403`、不存在资源 `404`、重复提交 `409` 均符合预期。
+2026-11-25 验证：40 项自动化测试通过，Mock 与真实接口模式均构建通过。使用后端 API 地址生成的 `dist/build/h5` 已通过本地静态预览完成真实账号登录、活动、记录、报告和资料页验收；390 × 844 下各主页面均无横向溢出。真实接口只读冒烟测试成功读取本人资料、3 个活动、10 道题问卷、3 条记录和已完成报告。应用内浏览器还在专用演示活动提交 10 题答案后成功生成记录 `4` 和报告；重复提交返回 `409` 且记录数不变，资料修改成功回读后已恢复原名称和分组。补充边界补测使用第二个普通账号创建记录 `5`，首次轮询约 2 秒时报告已完成；错误密码 `400`、未认证/失效令牌 `401`、越权报告 `403`、不存在资源 `404`、重复提交 `409` 均符合预期。移动端 UA/视口模拟覆盖 iPhone Safari、Android Chrome、微信 iOS 和微信 Android 320px，核心页面与问卷确认流程通过；真机仍需按清单复验。
 
-补充验收：[应用内浏览器验收记录与截图](docs/browser-acceptance.md)、[接口边界补测](docs/boundary-acceptance.md)。
+补充验收：[应用内浏览器验收记录与截图](docs/browser-acceptance.md)、[移动端 UA/视口兼容验收](docs/device-acceptance.md)、[接口边界补测](docs/boundary-acceptance.md)。

@@ -16,7 +16,7 @@ const errors = {
 }
 
 export function errorText(error) {
-  if (Object.hasOwn(errors, error?.code)) return errors[error.code]
+  if (Object.prototype.hasOwnProperty.call(errors, error?.code)) return errors[error.code]
   if (error?.status === 403) return errors.FORBIDDEN
   if (error?.status === 404) return errors.NOT_FOUND
   return '操作未完成，请稍后重试。'

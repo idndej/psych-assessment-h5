@@ -71,3 +71,11 @@ test('资料修改仅接受本人显示名称', async () => {
   await api.updateMe({ displayName: ' 实训同学 ', groupName: '不应修改' })
   assert.deepEqual(await api.me(), { ...original, displayName: '实训同学' })
 })
+
+test('模拟响应与内部场景隔离，调用方修改不会污染后续读取', async () => {
+  const api = await signedIn()
+  const first = await api.activities()
+  first[0].title = '被修改'
+  const second = await api.activities()
+  assert.notEqual(second[0].title, '被修改')
+})
