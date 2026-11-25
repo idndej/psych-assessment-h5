@@ -15,7 +15,7 @@
 | --- | --- | --- |
 | 登录 | `POST /api/auth/login` | 请求字段为 `username`、`password`。成功响应包含 `data.token`、`tokenType` 和 `expiresIn`，本次使用 `Authorization: Bearer <token>` 访问成功。 |
 | 查看本人资料 | `GET /api/app/user/profile` | 实测返回 `id`、`name`、`dept` 等字段，`name` 和 `dept` 对应页面的显示名称和分组。 |
-| 修改本人资料 | `PUT /api/app/user/profile` | 文档示例响应 `data: null`。确认能否仅更新 `name`，成功后使用查询接口回读。 |
+| 修改本人资料 | `PUT /api/app/user/profile` | 文档示例响应 `data: null`。实测可以仅更新 `name`，查询接口回读成功，`dept` 保持不变；已用临时名称验证并恢复原名称。 |
 | 活动列表和详情 | `GET /api/app/activities` | 实测返回 `id`、`title`、`description`、`startTime`、`endTime`、数字 `status`、`canSubmit`、`submitted`、`recordId` 和 `submitStatus`，可供详情页读取。完整状态枚举待确认。 |
 | 动态问卷 | `GET /api/app/activities/{id}/questionnaire` | 实测返回 `questionnaireVersionId` 和 `questions`。题目有 `id`、`title` 与 `options`，选项文案使用 `text` 或 `label`。 |
 | 提交答卷 | `POST /api/app/records/submit` | 请求为 `{ activityId, answers: [{ questionId, optionIndex }] }`。公开提交示例使用 `optionIndex: 0`，`AnswerItem` 将其列为必填整数。2026-11-25 已在专用演示活动提交 10 题、全部使用首项索引 `0`，成功创建记录 `4` 并生成报告。 |
@@ -29,7 +29,7 @@
 
 字段依据见 [报告分页查询](https://soiq34aei4.apifox.cn/540946517e0)、[提交请求示例](https://soiq34aei4.apifox.cn/540946496e0) 和 [AnswerItem 定义](https://soiq34aei4.apifox.cn/331593978d0)。
 
-普通用户凭证见 [Apifox 测试账号](https://soiq34aei4.apifox.cn/9747208m0)。答卷提交已在专用演示活动完成一次真实验收；资料修改、重复提交与部分报告状态变化仍待验证。
+普通用户凭证见 [Apifox 测试账号](https://soiq34aei4.apifox.cn/9747208m0)。答卷提交、重复提交和资料修改已通过接口适配层验收；活动时间边界与部分报告状态变化仍待验证。
 
 ## 本地启动与验收
 
@@ -51,5 +51,7 @@ npm run dev:h5:api
 - 个人提交记录成功映射，共 2 条；其中已完成报告成功读取并映射出标题、总分、风险标签、建议和维度分数。
 - 冒烟测试未提交答卷、未修改资料，未在项目或输出中记录账号、密码、令牌和个人资料。
 - 13 项自动化测试通过，Mock 和真实接口模式均已成功构建。
+- 再次提交同一已提交活动返回 `409` 和 `ALREADY_SUBMITTED`，原记录 ID 保持不变，提交记录数量未增加。
+- 临时修改显示名称后查询回读成功，分组字段保持原值；随后恢复原显示名称并通过页面读回。
 
-应用内浏览器在 MXC 沙箱下恢复后，已在 390 × 844 视口完成真实账号登录、活动列表、10 道题动态问卷、提交记录和已完成报告的只读页面验收。随后通过 H5 接口适配层向「演示活动 · 心理健康自评」提交 10 题答案，成功创建记录 `4`，活动状态变为已提交，新记录和报告均可在页面读取。重复提交和资料修改仍未执行。
+应用内浏览器在 MXC 沙箱下恢复后，已在 390 × 844 视口完成真实账号登录、活动列表、10 道题动态问卷、提交记录和已完成报告的只读页面验收。随后通过 H5 接口适配层向「演示活动 · 心理健康自评」提交 10 题答案，成功创建记录 `4`，活动状态变为已提交，新记录和报告均可在页面读取。重复提交和资料修改也已验证，测试数据已恢复。
